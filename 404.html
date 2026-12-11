@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Runs before first paint so a returning visitor's stored theme/text-size
+      (set by @lilydesignsystem/svelte-theme-picker and -text-size-picker in
+      +layout.svelte) applies immediately, with no flash of the data-theme="light"
+      default above. Both themes are preloaded below (not just the active one)
+      per ThemePicker's "zero-flicker switching" guidance, so this only ever
+      flips an attribute, never triggers a stylesheet fetch.
+    -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('lily-theme');
+          if (theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
+          var textSize = localStorage.getItem('lily-text-size');
+          if (textSize) document.documentElement.setAttribute('data-text-size', textSize);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/themes/light.css" />
+    <link rel="stylesheet" href="/assets/themes/dark.css" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link href="/_app/immutable/entry/start.BKqY94_7.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CjBSQ_Ti.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CN1qFDEE.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DFAIfy1Q.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CG1fMFba.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Bbkvzshl.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.CBczUm2S.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.Csxz8LCT.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BLXQ4ufn.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/i9a_O53n.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Dk3_K2a6.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BC23G2Nl.js" rel="modulepreload">
+		
+    <script src="/assets/picker-popup.js" defer></script>
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">
+			<script>
+				{
+					__sveltekit_7g0sn2 = {
+						base: "",
+						version: "1797016504371"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/_app/immutable/entry/start.BKqY94_7.js").then(async (kit) => {
+						kit.init(__sveltekit_7g0sn2);
+						const app = await import("/_app/immutable/entry/app.CBczUm2S.js");
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

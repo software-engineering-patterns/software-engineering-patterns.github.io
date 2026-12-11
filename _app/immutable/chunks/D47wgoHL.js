@@ -1,0 +1,1 @@
+export{M as createArchitectureServices}from"./WaVHwLCH.js";import"./Dc_Oea76.js";

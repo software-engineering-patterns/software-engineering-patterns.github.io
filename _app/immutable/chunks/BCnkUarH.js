@@ -1,0 +1,1 @@
+import{nt as e}from"./DFAIfy1Q.js";e();
