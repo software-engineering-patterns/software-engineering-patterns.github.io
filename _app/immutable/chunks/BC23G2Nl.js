@@ -1,1 +1,0 @@
-var e={"en-us":`English (US)`};function t(t){return e[t]??t}var n=[`en-us`].map(e=>({code:e,label:t(e)})),r=`en-us`,i=n.map(e=>e.code);function a(e){return e?`/${e}`:``}export{a as i,i as n,e as r,r as t};
