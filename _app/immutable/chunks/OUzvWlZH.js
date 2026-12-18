@@ -1,0 +1,1 @@
+import{F as e,N as t,S as n,U as r,ut as i}from"./D8hn-eSw.js";import"./Dc1Nv2T1.js";var a=e(`<div class="prose"><!></div>`);function o(e,o){var s=a(),c=r(s);n(c,o,`default`,{},null),i(s),t(e,s)}export{o as t};

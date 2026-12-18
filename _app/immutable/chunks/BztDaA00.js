@@ -1,1 +1,0 @@
-import{A as e,M as t,b as n,ot as r,z as i}from"./B6FbXmKa.js";import"./0-RVuRbi.js";var a=t(`<div class="prose"><!></div>`);function o(t,o){var s=a(),c=i(s);n(c,o,`default`,{},null),r(s),e(t,s)}export{o as t};

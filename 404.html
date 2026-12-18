@@ -4,39 +4,55 @@
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/assets/themes/light.css" />
+    <link rel="stylesheet" href="/assets/themes/dark.css" />
+    <link rel="stylesheet" href="/assets/style.css" />
     <!--
       Runs before first paint so a returning visitor's stored theme/text-size
       (set by @lilydesignsystem/svelte-theme-picker and -text-size-picker in
       +layout.svelte) applies immediately, with no flash of the data-theme="light"
-      default above. Both themes are preloaded below (not just the active one)
-      per ThemePicker's "zero-flicker switching" guidance, so this only ever
-      flips an attribute, never triggers a stylesheet fetch.
+      default above. The light and dark themes are always loaded above, so
+      for them this only flips an attribute. Any other theme's stylesheet is
+      large, so it is fetched only when chosen: the script adds the same
+      <link> that ThemePicker manages, and holds first paint until it loads.
+      It runs after the other stylesheets because ThemePicker appends its
+      <link> last too, and the order decides some theme defaults (the font).
+      Keep the slugs in step with src/lib/themes.js.
     -->
     <script>
       (function () {
         try {
           var theme = localStorage.getItem('lily-theme');
-          if (theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
+          var extra = [
+            'united-kingdom-national-health-service-wales-dhcw-design-system',
+            'united-kingdom-national-health-service-wales-dhcw-design-system-dark'
+          ].indexOf(theme) !== -1;
+          if (extra) {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.setAttribute('blocking', 'render');
+            link.setAttribute('data-lily-theme-picker', 'theme');
+            link.href = '/assets/themes/' + theme + '.css';
+            document.head.appendChild(link);
+          }
+          if (extra || theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
           var textSize = localStorage.getItem('lily-text-size');
           if (textSize) document.documentElement.setAttribute('data-text-size', textSize);
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="/assets/themes/light.css" />
-    <link rel="stylesheet" href="/assets/themes/dark.css" />
-    <link rel="stylesheet" href="/assets/style.css" />
-    <link href="/_app/immutable/entry/start.B7yekRmO.js" rel="modulepreload">
+    <link href="/_app/immutable/entry/start.wNbxZWgL.js" rel="modulepreload">
 		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/DUTjbZNf.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/Bw61MRt7.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/iL2VDVUe.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/B6FbXmKa.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BW7qNgcv.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Bgmcykzg.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B-g_BqjN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/D8hn-eSw.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CSi5tFlI.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/Bbkvzshl.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.BC59HOiH.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/0.Bdo7KxkG.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.DmUXtaQu.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.B_cA2KF2.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/BLXQ4ufn.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/B-ChaVQ6.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Dk5yLFZ0.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/UbTIDRZe.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/B-tj6a02.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/B-A-_3yR.js" rel="modulepreload">
@@ -47,16 +63,16 @@
     <div style="display: contents">
 			<script>
 				{
-					__sveltekit_7z0ytz = {
+					__sveltekit_x1z8bj = {
 						base: "",
-						version: "1797551531396"
+						version: "1797608059536"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("/_app/immutable/entry/start.B7yekRmO.js").then(async (kit) => {
-						kit.init(__sveltekit_7z0ytz);
-						const app = await import("/_app/immutable/entry/app.BC59HOiH.js");
+					import("/_app/immutable/entry/start.wNbxZWgL.js").then(async (kit) => {
+						kit.init(__sveltekit_x1z8bj);
+						const app = await import("/_app/immutable/entry/app.DmUXtaQu.js");
 						kit.start(app, element);
 					});
 				}
